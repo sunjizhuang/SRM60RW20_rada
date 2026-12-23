@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="40" y="48" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="600" fill="#0f172a">PointCloud2 的 data 字段布局</text>
+  <text x="40" y="76" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" fill="#475569">每个点 20 字节 = 5 个 float32；width=4 时共 80 字节</text>
+
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+    <rect x="80" y="110" width="180" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="170" y="145" text-anchor="middle" font-size="18" font-weight="600" fill="#1e3a8a">x</text>
+    <text x="170" y="172" text-anchor="middle" font-size="14" fill="#334155">offset = 0</text>
+    <text x="170" y="192" text-anchor="middle" font-size="13" fill="#64748b">float32 · 4B</text>
+
+    <rect x="280" y="110" width="180" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="370" y="145" text-anchor="middle" font-size="18" font-weight="600" fill="#1e3a8a">y</text>
+    <text x="370" y="172" text-anchor="middle" font-size="14" fill="#334155">offset = 4</text>
+    <text x="370" y="192" text-anchor="middle" font-size="13" fill="#64748b">float32 · 4B</text>
+
+    <rect x="480" y="110" width="180" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="570" y="145" text-anchor="middle" font-size="18" font-weight="600" fill="#1e3a8a">z</text>
+    <text x="570" y="172" text-anchor="middle" font-size="14" fill="#334155">offset = 8</text>
+    <text x="570" y="192" text-anchor="middle" font-size="13" fill="#64748b">float32 · 4B</text>
+
+    <rect x="680" y="110" width="180" height="90" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="770" y="145" text-anchor="middle" font-size="18" font-weight="600" fill="#115e59">intensity</text>
+    <text x="770" y="172" text-anchor="middle" font-size="14" fill="#334155">offset = 12</text>
+    <text x="770" y="192" text-anchor="middle" font-size="13" fill="#64748b">SNR · dB</text>
+
+    <rect x="880" y="110" width="180" height="90" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="970" y="145" text-anchor="middle" font-size="18" font-weight="600" fill="#115e59">doppler</text>
+    <text x="970" y="172" text-anchor="middle" font-size="14" fill="#334155">offset = 16</text>
+    <text x="970" y="192" text-anchor="middle" font-size="13" fill="#64748b">径向速度 · m/s</text>
+
+    <text x="170" y="226" text-anchor="middle" font-size="13" fill="#64748b">字节 0–3</text>
+    <text x="370" y="226" text-anchor="middle" font-size="13" fill="#64748b">字节 4–7</text>
+    <text x="570" y="226" text-anchor="middle" font-size="13" fill="#64748b">字节 8–11</text>
+    <text x="770" y="226" text-anchor="middle" font-size="13" fill="#64748b">字节 12–15</text>
+    <text x="970" y="226" text-anchor="middle" font-size="13" fill="#64748b">字节 16–19</text>
+
+    <line x1="80" y1="248" x2="1060" y2="248" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="80" y1="242" x2="80" y2="254" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="1060" y1="242" x2="1060" y2="254" stroke="#94a3b8" stroke-width="1"/>
+    <text x="570" y="270" text-anchor="middle" font-size="14" fill="#334155">point_step = 20 字节</text>
+
+    <text x="40" y="306" font-size="18" font-weight="600" fill="#0f172a">4 个点连续存放 → data 共 80 字节</text>
+    <rect x="100" y="326" width="220" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="340" y="326" width="220" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="580" y="326" width="220" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="820" y="326" width="220" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="210" y="358" text-anchor="middle" font-size="14" fill="#334155">point 0 · 20B</text>
+    <text x="450" y="358" text-anchor="middle" font-size="14" fill="#334155">point 1 · 20B</text>
+    <text x="690" y="358" text-anchor="middle" font-size="14" fill="#334155">point 2 · 20B</text>
+    <text x="930" y="358" text-anchor="middle" font-size="14" fill="#334155">point 3 · 20B</text>
+    <text x="570" y="400" text-anchor="middle" font-size="14" fill="#475569">width = 4，height = 1，row_step = point_step × width = 80 字节</text>
+  </g>
+</svg>

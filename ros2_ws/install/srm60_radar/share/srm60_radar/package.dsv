@@ -1,0 +1,6 @@
+source;share/srm60_radar/hook/pythonpath.ps1
+source;share/srm60_radar/hook/pythonpath.dsv
+source;share/srm60_radar/hook/pythonpath.sh
+source;share/srm60_radar/hook/ament_prefix_path.ps1
+source;share/srm60_radar/hook/ament_prefix_path.dsv
+source;share/srm60_radar/hook/ament_prefix_path.sh

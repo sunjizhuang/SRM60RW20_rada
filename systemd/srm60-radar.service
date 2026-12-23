@@ -1,0 +1,21 @@
+[Unit]
+Description=SRM60RW20 mmWave Radar ROS2 Publisher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=neardi
+Group=neardi
+WorkingDirectory=/home/neardi/SRM60RW20_rada
+Environment=ROS_DOMAIN_ID=0
+# LD_LIBRARY_PATH 由 source /opt/ros/jazzy/setup.bash 自动设置，不再写死架构路径
+EnvironmentFile=-/etc/srm60-radar.env
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/neardi/SRM60RW20_rada/project/ros2_ws/install/setup.bash && ros2 launch srm60_radar radar.launch.py'
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

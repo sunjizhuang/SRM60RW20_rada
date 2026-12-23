@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1000" width="1120" height="1000">
+  <defs>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-right" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="1000" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+    <text x="40" y="52" font-size="24" font-weight="600" fill="#0f172a">系统架构上下文（从下到上）</text>
+    <text x="40" y="82" font-size="14" fill="#475569">数据流：雷达硬件 → srm60_radar 功能包 → ROS 2 DDS → 上层消费应用</text>
+
+    <!-- Layer 4: 上层消费/应用 -->
+    <rect x="40" y="110" width="1040" height="120" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="60" y="140" font-size="17" font-weight="600" fill="#0f172a">上层消费 / 应用层</text>
+    <rect x="60" y="156" width="150" height="48" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="135" y="186" font-size="14" fill="#166534" text-anchor="middle">RViz2 可视化</text>
+    <rect x="222" y="156" width="150" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="297" y="186" font-size="14" fill="#64748b" text-anchor="middle">Nav2 避障</text>
+    <rect x="384" y="156" width="150" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="459" y="186" font-size="14" fill="#64748b" text-anchor="middle">点云融合</text>
+    <rect x="546" y="156" width="150" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="621" y="186" font-size="14" fill="#64748b" text-anchor="middle">云端上报</text>
+    <rect x="708" y="156" width="150" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="783" y="186" font-size="14" fill="#64748b" text-anchor="middle">其它机器人</text>
+
+    <!-- arrow A: DDS -> app -->
+    <line x1="560" y1="290" x2="560" y2="234" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-up)"/>
+    <text x="580" y="266" font-size="14" fill="#166534">订阅 / 服务 / Action</text>
+
+    <!-- Layer 3: ROS 2 DDS -->
+    <rect x="40" y="300" width="1040" height="150" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="60" y="330" font-size="17" font-weight="600" fill="#0f172a">ROS 2 DDS 通信中间件层</text>
+    <text x="60" y="358" font-size="14" fill="#334155">Topic（点云）、QoS、TF、同 ROS_DOMAIN_ID 跨设备　—　本工程使用</text>
+    <text x="60" y="384" font-size="14" fill="#64748b">Service / Action / Parameter / rosbag2　—　当前未用，属生态能力</text>
+    <text x="60" y="416" font-size="14" fill="#1e3a8a">RMW：FastDDS / CycloneDDS（跨设备须统一 ROS_DOMAIN_ID；WiFi 组播被屏蔽时用 Discovery Server / UDP 旁路）</text>
+
+    <!-- arrow B: node -> DDS -->
+    <line x1="560" y1="500" x2="560" y2="454" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-up)"/>
+    <text x="580" y="478" font-size="14" fill="#166534">发布 sensor_msgs/PointCloud2 等</text>
+
+    <!-- Layer 2: srm60_radar 功能包 -->
+    <rect x="40" y="510" width="1040" height="230" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="60" y="540" font-size="17" font-weight="600" fill="#0f172a">srm60_radar 功能包（你构建的节点）</text>
+    <rect x="60" y="560" width="300" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="210" y="590" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle">设备驱动层</text>
+    <text x="210" y="620" font-size="14" fill="#1e3a8a" text-anchor="middle">串口读取（已实现）</text>
+    <text x="210" y="646" font-size="13" fill="#64748b" text-anchor="middle">网口 / SDK 初始化</text>
+    <text x="210" y="670" font-size="13" fill="#64748b" text-anchor="middle">（未用）</text>
+
+    <rect x="410" y="560" width="300" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="560" y="590" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle">协议解析层</text>
+    <text x="560" y="618" font-size="14" fill="#1e3a8a" text-anchor="middle">TLV / 帧解析（已实现）</text>
+    <text x="560" y="644" font-size="14" fill="#1e3a8a" text-anchor="middle">坐标变换（已实现）</text>
+
+    <rect x="760" y="560" width="300" height="150" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="910" y="590" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">ROS 发布层</text>
+    <text x="910" y="618" font-size="14" fill="#166534" text-anchor="middle">PointCloud2（已实现）</text>
+    <text x="910" y="644" font-size="14" fill="#166534" text-anchor="middle">TF 广播（已实现）</text>
+    <text x="910" y="670" font-size="13" fill="#166534" text-anchor="middle">UDP 旁路（已实现）</text>
+
+    <line x1="364" y1="635" x2="406" y2="635" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-right)"/>
+    <line x1="714" y1="635" x2="756" y2="635" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-right)"/>
+
+    <!-- arrow C: hardware -> node -->
+    <line x1="560" y1="790" x2="560" y2="744" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-up)"/>
+    <text x="580" y="770" font-size="14" fill="#166534">设备接口（串口字节流）</text>
+
+    <!-- Layer 1: 雷达硬件 -->
+    <rect x="40" y="800" width="1040" height="110" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="60" y="830" font-size="17" font-weight="600" fill="#0f172a">雷达硬件（SRM60 / 串口 / 网口 / USB）</text>
+    <rect x="60" y="846" width="180" height="44" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="150" y="874" font-size="14" fill="#166534" text-anchor="middle">DBG 串口 921600</text>
+    <rect x="252" y="846" width="180" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="342" y="874" font-size="14" fill="#64748b" text-anchor="middle">网口（未用）</text>
+
+    <!-- Legend -->
+    <rect x="40" y="938" width="1040" height="44" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+    <text x="60" y="966" font-size="13" fill="#92400e">图例：绿色实线框 = 本工程已实现；灰色虚线框 = 生态能力 / 后续可扩展。上层应用由消费端实现，本工程只负责发布数据。</text>
+  </g>
+</svg>
